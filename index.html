@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Substitution with Powers, Roots, Fractions & Decimals</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Kalam -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- MathJax for rendering TeX formulas (Strict \( \) inline delimiters) -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            options: {
+                enableMenu: false
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .handwritten {
+            font-family: 'Kalam', cursive;
+        }
+        /* Grey school graph grid background */
+        .grid-bg {
+            background-color: #f1f5f9; /* slate-100 */
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="grid-bg min-h-screen text-slate-800 flex flex-col pb-12">
+
+    <!-- Header Tracker -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-4 border-indigo-600 shadow-md px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-black text-slate-900 tracking-tight flex items-center gap-2 mt-1">
+                    <i class="fa-solid fa-calculator text-indigo-600"></i> Substitution with Powers & Roots
+                </h1>
+                <p class="text-xs text-slate-500 font-semibold mt-0.5">Evaluating Integer, Fraction & Decimal Terms, Powers, Higher-Order Roots & Real-World Formulas</p>
+            </div>
+            
+            <!-- Dynamic progress tracker -->
+            <div class="flex items-center gap-4 bg-slate-50 border-2 border-slate-200 rounded-xl p-3 shadow-inner">
+                <div class="text-right">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Milestones Met</p>
+                    <p class="text-sm font-extrabold text-indigo-800" id="progress-score">0 / 37 Tasks Completed</p>
+                </div>
+                <div class="w-24 md:w-32 bg-slate-200 h-3.5 rounded-full overflow-hidden relative border border-slate-300">
+                    <div id="progress-bar-fill" class="bg-indigo-600 h-full w-0 transition-all duration-700"></div>
+                </div>
+                <div class="pl-2 border-l-2 border-slate-300 text-center">
+                    <p class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">Total Score</p>
+                    <p class="text-base font-black text-amber-500 flex items-center justify-center gap-1">
+                        <i class="fa-solid fa-star animate-pulse"></i> 
+                        <span id="stars-count" class="text-slate-900">0</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast Popup -->
+    <div id="notification-toast" class="fixed top-24 right-4 z-50 max-w-sm w-full bg-slate-900 text-white p-4 rounded-xl shadow-2xl border-2 border-indigo-500 transform translate-x-full opacity-0 transition-all duration-300 pointer-events-none flex items-start gap-3">
+        <div class="p-1 rounded-full bg-indigo-600" id="toast-icon">
+            <i class="fa-solid fa-circle-info"></i>
+        </div>
+        <div>
+            <h4 class="font-bold text-sm" id="toast-title">Notice</h4>
+            <p class="text-xs text-slate-300 mt-0.5" id="toast-message">Feedback statement.</p>
+        </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 md:px-8 mt-8 space-y-8">
+
+        <!-- Objectives Card -->
+        <section class="bg-indigo-50/90 backdrop-blur-sm border-2 border-indigo-200 rounded-2xl p-6 relative overflow-hidden shadow-sm">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-100/50 rounded-full -mr-8 -mt-8 flex items-center justify-center">
+                <i class="fa-solid fa-square-root-variable text-indigo-300 text-6xl"></i>
+            </div>
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl bg-indigo-600 flex items-center justify-center text-white text-xl shadow-md shrink-0">
+                    <i class="fa-solid fa-bullseye"></i>
+                </div>
+                <div class="z-10 w-full">
+                    <h2 class="text-xl font-bold text-slate-900 tracking-tight">Learning Objectives</h2>
+                    <p class="text-xs text-indigo-900 font-semibold mt-1">Master numerical substitution across integers, negative numbers, fractions, decimals, exponents, and radical formulas:</p>
+                    
+                    <!-- Formatting Instruction Banner -->
+                    <div class="mt-3 p-3 bg-amber-100/80 border border-amber-300 rounded-xl text-xs text-amber-900 font-semibold flex items-center gap-2">
+                        <i class="fa-solid fa-keyboard text-amber-700 text-sm"></i>
+                        <span><strong>Formatting Instructions:</strong> Enter answers as integers, exact decimals, or simple fractions using <strong><code>/</code></strong> (e.g., <strong><code>1/4</code></strong> or <strong><code>0.25</code></strong>). For powers, use caret notation <strong><code>^</code></strong> if required.</span>
+                    </div>
+
+                    <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4 text-xs font-semibold text-slate-700">
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Substitute positive and negative integers into multi-term algebraic expressions.</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Understand order of operations differences between \(cx^2\) and \((cx)^2\).</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Evaluate fractional bases, decimal exponents, square roots, and higher-order roots (\(\sqrt[3]{x}, \sqrt[4]{x}\)).</span>
+                        </li>
+                        <li class="flex items-center gap-3 bg-white/80 backdrop-blur-sm px-3.5 py-2.5 rounded-xl border border-indigo-100 shadow-sm">
+                            <span class="w-5 h-5 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-[10px] shrink-0 font-extrabold">✓</span>
+                            <span>Apply substitution to real-world physics, kinematics, geometry, and environmental growth models.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: Starter :: Fundamental Integer Substitution -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-indigo-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-700 text-xl font-black">1</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Starter :: Fundamental Integer & Power Substitution</h2>
+                    <p class="text-sm text-slate-500">Evaluating multi-variable expressions, powers, and basic fractional terms.</p>
+                </div>
+            </div>
+
+            <!-- Starter 1: Given Values -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-200 pb-3">
+                    <span class="px-2.5 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px] uppercase tracking-wider">Starter Task 1: Multi-Variable Evaluation</span>
+                    <span class="text-xs font-bold text-indigo-900 bg-indigo-100 px-3 py-1 rounded-lg">
+                        Given: \(a = 3\), \(b = -3\), \(c = 6\), \(d = -8\)
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold">
+                    <!-- Q1 -->
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-500 text-[10px]">Part A: Calculate \(3a + 2b\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-1a"></i>
+                            <input type="text" id="st-1a" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('st-1a', '3')" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-500 text-[10px]">Part B: Calculate \(4c + 5d\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-1b"></i>
+                            <input type="text" id="st-1b" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('st-1b', '-16')" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-500 text-[10px]">Part C: Calculate \(\frac{6a + 2b}{4c - 3d}\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-1c"></i>
+                            <input type="text" id="st-1c" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('st-1c', ['1/4', '0.25'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 space-y-2">
+                        <span class="text-slate-500 text-[10px]">Part D: Calculate \(ab - cd\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-1d"></i>
+                            <input type="text" id="st-1d" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('st-1d', '39')" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Starter 2 & 3 Drills -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs font-bold">
+                <!-- Starter Task 2 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <span class="px-2.5 py-0.5 bg-indigo-600 text-white rounded text-[10px] uppercase">Starter Task 2: Powers & Integer Terms</span>
+                    <div class="space-y-2">
+                        <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                            <span>\(5^2 - 2^3\):</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-2a"></i>
+                                <input type="text" id="st-2a" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkTextExact('st-2a', '17')" class="px-2 py-0.5 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                            <span>\((-4)^3 + 3^2\):</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-2b"></i>
+                                <input type="text" id="st-2b" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkTextExact('st-2b', '-55')" class="px-2 py-0.5 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                            <span>\(10^5\):</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-2c"></i>
+                                <input type="text" id="st-2c" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkTextExact('st-2c', '100000')" class="px-2 py-0.5 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Starter Task 3 -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <span class="px-2.5 py-0.5 bg-indigo-600 text-white rounded text-[10px] uppercase">Starter Task 3: Fractions & Radical Roots</span>
+                    <div class="space-y-2">
+                        <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                            <span>\((\frac{3}{4})^3\):</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-3a"></i>
+                                <input type="text" id="st-3a" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkTextExact('st-3a', ['27/64', '0.421875'])" class="px-2 py-0.5 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                            <span>\(\sqrt[3]{125} - \sqrt{49}\):</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-3b"></i>
+                                <input type="text" id="st-3b" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkTextExact('st-3b', '-2')" class="px-2 py-0.5 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                        <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                            <span>\(4^3 + \sqrt{81}\):</span>
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-notch text-slate-300" id="icon-st-3c"></i>
+                                <input type="text" id="st-3c" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                                <button onclick="checkTextExact('st-3c', '73')" class="px-2 py-0.5 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Polynomial Substitution & Sign Behavior (Odd vs Even Powers) -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-emerald-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-700 text-xl font-black">2</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Polynomial Substitution & Odd vs. Even Powers</h2>
+                    <p class="text-sm text-slate-500">Managing multi-term polynomials and understanding sign preservation across exponents.</p>
+                </div>
+            </div>
+
+            <!-- Concept Demonstration Card -->
+            <div class="bg-slate-900 text-white p-5 rounded-2xl border-4 border-slate-700 mb-6 grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                <div class="space-y-2">
+                    <span class="px-2 py-0.5 bg-emerald-500 text-slate-900 font-extrabold text-[10px] uppercase rounded">Worked Example A: Single Variable Term</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        Evaluate \(x^2 - 5x + 12\) when \(x = 4\):
+                    </p>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 font-mono text-emerald-400 space-y-1">
+                        <p>\(x^2 - 5x + 12 = (4)^2 - 5(4) + 12\)</p>
+                        <p>\(= 16 - 20 + 12 = 8\)</p>
+                    </div>
+                </div>
+                <div class="space-y-2">
+                    <span class="px-2 py-0.5 bg-sky-500 text-slate-900 font-extrabold text-[10px] uppercase rounded">Worked Example B: Cubic Polynomial</span>
+                    <p class="text-slate-300 leading-relaxed">
+                        Evaluate \(a^3 - a^2 + 6a - 5\) when \(a = 3\):
+                    </p>
+                    <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 font-mono text-sky-400 space-y-1">
+                        <p>\(= 3^3 - 3^2 + 6(3) - 5\)</p>
+                        <p>\(= 27 - 9 + 18 - 5 = 31\)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Exploration Table: Odd vs Even Exponents -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="px-2.5 py-0.5 bg-emerald-600 text-white rounded font-bold text-[10px] uppercase tracking-wider">Concept Explorer: Sign Patterns in Powers</span>
+                    <span class="text-xs text-slate-500 font-semibold">Even powers are always positive; odd powers preserve the sign!</span>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-center border-collapse bg-white rounded-xl overflow-hidden text-xs">
+                        <thead>
+                            <tr class="bg-slate-800 text-white font-bold">
+                                <th class="p-2 border">Term</th>
+                                <th class="p-2 border">\(x = 3\)</th>
+                                <th class="p-2 border">\(x = -3\)</th>
+                                <th class="p-2 border">\(x = 10\)</th>
+                                <th class="p-2 border">\(x = -10\)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-mono text-slate-700 font-bold">
+                            <tr>
+                                <td class="p-2 border bg-slate-100 font-sans">\(x^2\)</td>
+                                <td class="p-2 border">9</td>
+                                <td class="p-2 border bg-emerald-50 text-emerald-800">9</td>
+                                <td class="p-2 border">100</td>
+                                <td class="p-2 border bg-emerald-50 text-emerald-800">100</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border bg-slate-100 font-sans">\(x^3\)</td>
+                                <td class="p-2 border">27</td>
+                                <td class="p-2 border bg-rose-50 text-rose-800">-27</td>
+                                <td class="p-2 border">1000</td>
+                                <td class="p-2 border bg-rose-50 text-rose-800">-1000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border bg-slate-100 font-sans">\(x^4\)</td>
+                                <td class="p-2 border">81</td>
+                                <td class="p-2 border bg-emerald-50 text-emerald-800">81</td>
+                                <td class="p-2 border">10000</td>
+                                <td class="p-2 border bg-emerald-50 text-emerald-800">10000</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 border bg-slate-100 font-sans">\(x^5\)</td>
+                                <td class="p-2 border">243</td>
+                                <td class="p-2 border bg-rose-50 text-rose-800">-243</td>
+                                <td class="p-2 border">100000</td>
+                                <td class="p-2 border bg-rose-50 text-rose-800">-100000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Negative Number Drills -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="px-2.5 py-0.5 bg-emerald-600 text-white rounded font-bold text-[10px] uppercase tracking-wider">Practice Drill: Substituting Negative Values</span>
+                    <span class="text-xs font-bold text-emerald-900 bg-emerald-100 px-3 py-1 rounded-lg">Evaluate when \(x = -4\)</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-bold">
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">Q1: \(x^2 - 10\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-neg-1a"></i>
+                            <input type="text" id="neg-1a" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('neg-1a', '6')" class="px-2 py-0.5 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">Q2: \(x^4 - x^2 + 5\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-neg-1b"></i>
+                            <input type="text" id="neg-1b" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('neg-1b', '245')" class="px-2 py-0.5 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">Q3: \(x^3 - 2x^2 + 3\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-neg-1c"></i>
+                            <input type="text" id="neg-1c" inputmode="numeric" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('neg-1c', '-93')" class="px-2 py-0.5 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Complex Terms (cx^2 vs (cx)^2) & Calculator Pitfalls -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-amber-500"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-700 text-xl font-black">3</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Complex Terms: \(cx^2\) vs. \((cx)^2\) & Order of Operations</h2>
+                    <p class="text-sm text-slate-500">Avoiding common bracket errors, exponent priorities, and calculator key entry pitfalls.</p>
+                </div>
+            </div>
+
+            <!-- Visual Model & Explanation -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6 text-xs font-semibold">
+                <!-- Visual Tile Comparison -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-5 space-y-3">
+                    <span class="px-2.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px] uppercase">Visual Comparison Model</span>
+                    <p class="text-slate-800">
+                        Consider evaluating at \(x = 3\):
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-1">
+                            <span class="font-bold text-indigo-700 block">\(4x^2\)</span>
+                            <p class="text-[11px] font-mono text-slate-600">\(4 \times (3^2) = 4 \times 9\)</p>
+                            <p class="text-base font-black text-slate-900">\(36\)</p>
+                            <span class="text-[10px] text-amber-800 block">Only \(x\) is squared first!</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-1">
+                            <span class="font-bold text-emerald-700 block">\((4x)^2\)</span>
+                            <p class="text-[11px] font-mono text-slate-600">\((4 \times 3)^2 = 12^2\)</p>
+                            <p class="text-base font-black text-slate-900">\(144\)</p>
+                            <span class="text-[10px] text-amber-800 block">Entire bracket product is squared!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Calculator Pitfalls -->
+                <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-5 space-y-3">
+                    <span class="px-2.5 py-0.5 bg-rose-600 text-white rounded font-bold text-[10px] uppercase">Spot the Calculator Mistake!</span>
+                    <p class="text-slate-800 leading-relaxed">
+                        Entering <strong><code>-4^2</code></strong> into a calculator gives <strong><code>-16</code></strong> because the calculator computes <strong><code>-(4^2)</code></strong>.
+                    </p>
+                    <div class="bg-white p-3 rounded-xl border border-rose-200 font-mono text-slate-800 space-y-1.5">
+                        <p class="text-emerald-700 font-bold">✔ Correct Syntax: <code>(-4)^2 = +16</code></p>
+                        <p class="text-rose-700 font-bold">✘ Unbracketed Syntax: <code>-4^2 = -16</code></p>
+                    </div>
+                    <p class="text-[11px] text-slate-600">Always use parentheses when substituting negative numbers into powers!</p>
+                </div>
+            </div>
+
+            <!-- Quickfire Complex Drills -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4 mb-6">
+                <span class="px-2.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px] uppercase tracking-wider block w-max">Complex Term Evaluation Drills</span>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold">
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">\(4a^2\) when \(a = 6\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-cx-1a"></i>
+                            <input type="text" id="cx-1a" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('cx-1a', '144')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">\((4b)^2\) when \(b = 6\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-cx-1b"></i>
+                            <input type="text" id="cx-1b" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('cx-1b', '576')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">\(-3c^4\) when \(c = -2\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-cx-1c"></i>
+                            <input type="text" id="cx-1c" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('cx-1c', '-48')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">\(5d^2 - 2d^3\) when \(d = -3\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-cx-1d"></i>
+                            <input type="text" id="cx-1d" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('cx-1d', '99')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Substitution Array (Given a = -4) -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="px-2.5 py-0.5 bg-amber-600 text-white rounded font-bold text-[10px] uppercase tracking-wider">Evaluation Grid Task</span>
+                    <span class="text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1 rounded-lg">Evaluate all expressions given \(a = -4\)</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4 text-xs font-bold">
+                    <!-- Row 1 -->
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>1. \(5a\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-1"></i>
+                            <input type="text" id="grid-1" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-1', '-20')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>2. \(5a - 3\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-2"></i>
+                            <input type="text" id="grid-2" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-2', '-23')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>3. \(3 - 5a\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-3"></i>
+                            <input type="text" id="grid-3" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-3', '23')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>4. \(5a^2\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-4"></i>
+                            <input type="text" id="grid-4" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-4', '80')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>5. \((5a)^2\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-5"></i>
+                            <input type="text" id="grid-5" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-5', '400')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>6. \(10 + a^2\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-6"></i>
+                            <input type="text" id="grid-6" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-6', '26')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>7. \(3 - 5a^2\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-7"></i>
+                            <input type="text" id="grid-7" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-7', '-77')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>8. \((3 - 5a)^2\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-8"></i>
+                            <input type="text" id="grid-8" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-8', '529')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>9. \(-5a^2 + 4\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-grid-9"></i>
+                            <input type="text" id="grid-9" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('grid-9', '-76')" class="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded hover:bg-amber-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Fraction, Decimal & Radical Substitution -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-blue-600"></div>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-blue-700 text-xl font-black">4</div>
+                <div>
+                    <h2 class="text-xl font-bold text-slate-900">Fraction, Decimal & Radical Substitution</h2>
+                    <p class="text-sm text-slate-500">Evaluating fractional bases, decimal powers, and higher-order roots (\(\sqrt[3]{x}, \sqrt[4]{x}\)).</p>
+                </div>
+            </div>
+
+            <!-- Worked Examples Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6 text-xs font-bold">
+                <!-- Example 1: Fractions -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <span class="px-2.5 py-0.5 bg-blue-600 text-white rounded text-[10px] uppercase">Task 4A: Fraction Base</span>
+                    <p class="text-slate-800">
+                        Find \(b^2 + 4\) when \(b = \frac{1}{4}\):
+                    </p>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <span>Value:</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-frac-1a"></i>
+                            <input type="text" id="frac-1a" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('frac-1a', ['4.0625', '65/16', '4 1/16'])" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 2: Decimals -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <span class="px-2.5 py-0.5 bg-blue-600 text-white rounded text-[10px] uppercase">Task 4B: Decimal Evaluation</span>
+                    <p class="text-slate-800">
+                        Find \(3y^2 + 6y\) when \(y = 0.4\):
+                    </p>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <span>Value:</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-frac-1b"></i>
+                            <input type="text" id="frac-1b" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('frac-1b', '2.88')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Example 3: Decimal Quadratic -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <span class="px-2.5 py-0.5 bg-blue-600 text-white rounded text-[10px] uppercase">Task 4C: Decimal Quadratic</span>
+                    <p class="text-slate-800">
+                        Find \(a^2 + 3a - 2\) when \(a = 0.5\):
+                    </p>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <span>Value:</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-frac-1c"></i>
+                            <input type="text" id="frac-1c" placeholder="Answer..." class="w-24 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('frac-1c', '-0.25')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Higher-Order Roots & Fractional Power Drill -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4 mb-6">
+                <span class="px-2.5 py-0.5 bg-blue-600 text-white rounded font-bold text-[10px] uppercase tracking-wider block w-max">Higher Roots & Radical Expressions</span>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-bold">
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">1. Calculate \(\sqrt[3]{27}\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-root-1a"></i>
+                            <input type="text" id="root-1a" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('root-1a', '3')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">2. Calculate \(\sqrt[4]{81}\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-root-1b"></i>
+                            <input type="text" id="root-1b" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('root-1b', '3')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">3. Calculate \(\sqrt[3]{-64}\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-root-1c"></i>
+                            <input type="text" id="root-1c" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('root-1c', '-4')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">4. Calculate \((\frac{3}{5})^3\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-root-1d"></i>
+                            <input type="text" id="root-1d" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('root-1d', ['27/125', '0.216'])" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">5. Calculate \(\sqrt{\frac{16}{81}}\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-root-1e"></i>
+                            <input type="text" id="root-1e" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('root-1e', ['4/9', '0.444', '0.44'])" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border space-y-2">
+                        <span class="text-slate-500 text-[10px]">6. \(5\sqrt{x} - 2\sqrt[3]{x}\) when \(x = 64\)</span>
+                        <div class="flex items-center justify-between">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-root-1f"></i>
+                            <input type="text" id="root-1f" inputmode="numeric" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('root-1f', '32')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-Variable Fraction Drill Array (Given a = -0.5) -->
+            <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="px-2.5 py-0.5 bg-blue-600 text-white rounded font-bold text-[10px] uppercase tracking-wider">Negative Fraction Drill</span>
+                    <span class="text-xs font-bold text-blue-900 bg-blue-100 px-3 py-1 rounded-lg">Evaluate given \(a = -0.5\)</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-bold">
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>1. \(2a^2\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-a-grid-1"></i>
+                            <input type="text" id="a-grid-1" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('a-grid-1', '0.5')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>2. \(a^3 + 3a^2\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-a-grid-2"></i>
+                            <input type="text" id="a-grid-2" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('a-grid-2', '0.625')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>3. \((2a)^2 + 6\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-a-grid-3"></i>
+                            <input type="text" id="a-grid-3" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('a-grid-3', '7')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-3 rounded-xl border flex items-center justify-between">
+                        <span>4. \(4a^3 - 3a^2\):</span>
+                        <div class="flex items-center gap-1">
+                            <i class="fa-solid fa-circle-notch text-slate-300" id="icon-a-grid-4"></i>
+                            <input type="text" id="a-grid-4" placeholder="Answer..." class="w-20 border p-1 rounded text-center font-mono">
+                            <button onclick="checkTextExact('a-grid-4', '-1.25')" class="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded hover:bg-blue-700">Mark</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Real-World Formulae, Exam Tasks & Progress Check -->
+        <section class="bg-white rounded-2xl border-2 border-slate-200 shadow-lg p-6 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-3 h-full bg-slate-800"></div>
+            <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-800 text-xl font-black">5</div>
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900">Real-World Formulae & Progress Check</h2>
+                        <p class="text-sm text-slate-500">Solve real-world physics, kinematics, geometry, and environmental growth problems.</p>
+                    </div>
+                </div>
+                <button onclick="revealAllProgressSolutions()" class="px-4 py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl font-bold text-xs transition-all shadow flex items-center gap-2">
+                    <i class="fa-solid fa-eye"></i> Show All Solutions
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-xs">
+                <!-- Q1: Torricelli Velocity -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-slate-800 text-white rounded font-bold text-[10px]">1. Velocity Formula</span>
+                        <p class="font-bold text-slate-800 mt-2">
+                            The velocity of an object is given by \(v = \sqrt{u^2 + 2as}\). 
+                            Calculate \(v\) when \(u = 6\), \(a = 4\), and \(s = 8\).
+                        </p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-1"></i>
+                        <input type="text" id="pr-1" inputmode="numeric" placeholder="Answer..." class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkTextExact('pr-1', '10')" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] rounded hover:bg-slate-900">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Q2: Car Stopping Distance -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-slate-800 text-white rounded font-bold text-[10px]">2. Car Stopping Distance</span>
+                        <p class="font-bold text-slate-800 mt-2">
+                            Stopping distance is \(d = \frac{mv^2}{2f}\). A car has mass \(m = 900\text{ kg}\), moves at \(v = 20\text{ m/s}\), with braking force \(f = 3000\text{ N}\). Find distance \(d\) in metres.
+                        </p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-2"></i>
+                        <input type="text" id="pr-2" inputmode="numeric" placeholder="Answer..." class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkTextExact('pr-2', '60')" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] rounded hover:bg-slate-900">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Q3: Braking Force -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-slate-800 text-white rounded font-bold text-[10px]">3. Required Braking Force</span>
+                        <p class="font-bold text-slate-800 mt-2">
+                            Using \(d = \frac{mv^2}{2f}\), find the braking force \(f\) (in N) needed for a \(1200\text{ kg}\) car moving at \(20\text{ m/s}\) to stop in \(40\text{ m}\).
+                        </p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-3"></i>
+                        <input type="text" id="pr-3" inputmode="numeric" placeholder="Answer..." class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkTextExact('pr-3', '6000')" class="px-2.5 py-1 bg-slate-800 text-white text-[10px] rounded hover:bg-slate-900">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Q4: Environmental Surface Area Decay -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px]">4. Environmental Area Decay</span>
+                        <p class="font-bold text-slate-800 mt-2">
+                            Glacier surface area is modelled by \(S = 150000 \times 0.9^t\text{ km}^2\). What was the surface area in 2020 (when \(t = 0\))?
+                        </p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-4"></i>
+                        <input type="text" id="pr-4" inputmode="numeric" placeholder="Answer..." class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkTextExact('pr-4', '150000')" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Q5: Volume of Regular Tetrahedron -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-indigo-600 text-white rounded font-bold text-[10px]">5. Tetrahedron Volume</span>
+                        <p class="font-bold text-slate-800 mt-2">
+                            Volume of a regular tetrahedron is \(V = \frac{a^3}{6\sqrt{2}}\). Calculate \(V\) for side length \(a = 3\text{ cm}\) (to 2 decimal places).
+                        </p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-5"></i>
+                        <input type="text" id="pr-5" placeholder="Answer..." class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkTextExact('pr-5', ['3.18', '3.18cm3', '3.18 cm3'])" class="px-2.5 py-1 bg-indigo-600 text-white text-[10px] rounded hover:bg-indigo-700">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Q6: Quadratic Formula Root -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between">
+                    <div>
+                        <span class="px-2 py-0.5 bg-emerald-600 text-white rounded font-bold text-[10px]">6. Quadratic Formula Solution</span>
+                        <p class="font-bold text-slate-800 mt-2">
+                            Calculate \(x = \frac{-b + \sqrt{b^2 - 4ac}}{2a}\) when \(a = 0.5\), \(b = -5\), and \(c = -12\).
+                        </p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-6"></i>
+                        <input type="text" id="pr-6" inputmode="numeric" placeholder="Answer..." class="w-28 border p-1 rounded text-center font-mono">
+                        <button onclick="checkTextExact('pr-6', '12')" class="px-2.5 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                    </div>
+                </div>
+
+                <!-- Q7: Kinematic Displacement -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 flex flex-col justify-between col-span-1 md:col-span-2 lg:col-span-3">
+                    <div>
+                        <span class="px-2 py-0.5 bg-emerald-600 text-white rounded font-bold text-[10px]">7. Kinematic Displacement</span>
+                        <p class="font-bold text-slate-800 mt-2">
+                            Displacement \(s = ut + \frac{1}{2}at^2\). Find \(s\) in metres when initial velocity \(u = 8\text{ m/s}\), time moving \(t = 3\text{ seconds}\), and acceleration \(a = 12\text{ m/s}^2\).
+                        </p>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-lg border flex items-center justify-between">
+                        <i class="fa-solid fa-circle-notch text-slate-300" id="icon-pr-7"></i>
+                        <input type="text" id="pr-7" inputmode="numeric" placeholder="Answer..." class="w-36 border p-1 rounded text-center font-mono">
+                        <button onclick="checkTextExact('pr-7', '78')" class="px-3 py-1 bg-emerald-600 text-white text-[10px] rounded hover:bg-emerald-700">Mark</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-12 text-center text-[10px] text-slate-400 py-6 border-t border-slate-200 max-w-7xl mx-auto w-full px-6 flex justify-between items-center">
+        <p>&copy; STEMATRIX EDUCATION</p>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        let score = 0;
+        const maxScorePossible = 37;
+        const solvedTasks = new Set();
+
+        window.onload = function() {
+            updateProgressMetrics();
+
+            // Enable Enter key submission for all input fields
+            document.querySelectorAll('input').forEach(input => {
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter') {
+                        const btn = this.parentElement.querySelector('button');
+                        if (btn) btn.click();
+                    }
+                });
+            });
+        };
+
+        function triggerToast(title, message, isSuccess = true) {
+            const toast = document.getElementById("notification-toast");
+            const tIcon = document.getElementById("toast-icon");
+            const tTitle = document.getElementById("toast-title");
+            const tMsg = document.getElementById("toast-message");
+
+            if (!toast || !tIcon || !tTitle || !tMsg) return;
+
+            tTitle.textContent = title;
+            tMsg.textContent = message;
+
+            if (isSuccess) {
+                toast.className = toast.className.replace("border-indigo-500", "border-emerald-500").replace("border-rose-500", "border-emerald-500");
+                tIcon.className = "p-1 rounded-full bg-emerald-600 text-white flex items-center justify-center";
+                tIcon.innerHTML = `<i class="fa-solid fa-circle-check"></i>`;
+            } else {
+                toast.className = toast.className.replace("border-emerald-500", "border-rose-500").replace("border-indigo-500", "border-rose-500");
+                tIcon.className = "p-1 rounded-full bg-rose-600 text-white flex items-center justify-center";
+                tIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+            }
+
+            toast.classList.remove("translate-x-full", "opacity-0");
+            setTimeout(() => {
+                toast.classList.add("translate-x-full", "opacity-0");
+            }, 3000);
+        }
+
+        function addMilestone(id, pts = 1) {
+            if (!solvedTasks.has(id)) {
+                solvedTasks.add(id);
+                score += pts;
+                updateProgressMetrics();
+            }
+        }
+
+        function updateProgressMetrics() {
+            const scoreElem = document.getElementById("progress-score");
+            const barElem = document.getElementById("progress-bar-fill");
+            const starsElem = document.getElementById("stars-count");
+
+            if (scoreElem) scoreElem.textContent = `${solvedTasks.size} / ${maxScorePossible} Tasks Completed`;
+            if (barElem) barElem.style.width = `${Math.min(100, (solvedTasks.size / maxScorePossible) * 100)}%`;
+            if (starsElem) starsElem.textContent = `${solvedTasks.size * 10}`;
+        }
+
+        // Sanitized Text / Numerical Expression Checker
+        function checkTextExact(elementId, expected) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+
+            // Strip spaces, commas, units, and trailing zeros
+            let userVal = el.value.replace(/\s+/g, '').replace(/,/g, '').toLowerCase();
+            const icon = document.getElementById(`icon-${elementId}`);
+
+            let matches = false;
+
+            if (Array.isArray(expected)) {
+                matches = expected.some(exp => {
+                    let cleanExp = exp.replace(/\s+/g, '').replace(/,/g, '').toLowerCase();
+                    return userVal === cleanExp || compareFloat(userVal, cleanExp);
+                });
+            } else {
+                let cleanExp = expected.replace(/\s+/g, '').replace(/,/g, '').toLowerCase();
+                matches = (userVal === cleanExp) || compareFloat(userVal, cleanExp);
+            }
+
+            if (matches && userVal !== '') {
+                if (icon) icon.className = "fa-solid fa-circle-check text-emerald-600";
+                triggerToast("Correct Answer!", "Substitution evaluation verified.", true);
+                addMilestone(elementId, 1);
+            } else {
+                if (icon) icon.className = "fa-solid fa-circle-xmark text-rose-600";
+                triggerToast("Incorrect", "Check order of operations, signs, or exponents.", false);
+            }
+        }
+
+        // Floating Point Tolerance Helper
+        function compareFloat(val1, val2) {
+            const n1 = parseFloat(val1);
+            const n2 = parseFloat(val2);
+            if (!isNaN(n1) && !isNaN(n2)) {
+                return Math.abs(n1 - n2) < 0.01;
+            }
+            return false;
+        }
+
+        // Reveal All Solutions Handler
+        function revealAllProgressSolutions() {
+            const solutions = {
+                'st-1a': '3',
+                'st-1b': '-16',
+                'st-1c': '1/4',
+                'st-1d': '39',
+                'st-2a': '17',
+                'st-2b': '-55',
+                'st-2c': '100000',
+                'st-3a': '27/64',
+                'st-3b': '-2',
+                'st-3c': '73',
+                'neg-1a': '6',
+                'neg-1b': '245',
+                'neg-1c': '-93',
+                'cx-1a': '144',
+                'cx-1b': '576',
+                'cx-1c': '-48',
+                'cx-1d': '99',
+                'grid-1': '-20',
+                'grid-2': '-23',
+                'grid-3': '23',
+                'grid-4': '80',
+                'grid-5': '400',
+                'grid-6': '26',
+                'grid-7': '-77',
+                'grid-8': '529',
+                'grid-9': '-76',
+                'frac-1a': '4.0625',
+                'frac-1b': '2.88',
+                'frac-1c': '-0.25',
+                'root-1a': '3',
+                'root-1b': '3',
+                'root-1c': '-4',
+                'root-1d': '27/125',
+                'root-1e': '4/9',
+                'root-1f': '32',
+                'a-grid-1': '0.5',
+                'a-grid-2': '0.625',
+                'a-grid-3': '7',
+                'a-grid-4': '-1.25',
+                'pr-1': '10',
+                'pr-2': '60',
+                'pr-3': '6000',
+                'pr-4': '150000',
+                'pr-5': '3.18',
+                'pr-6': '12',
+                'pr-7': '78'
+            };
+
+            for (const [id, val] of Object.entries(solutions)) {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.value = val;
+                    const icon = document.getElementById(`icon-${id}`);
+                    if (icon) icon.className = "fa-solid fa-circle-check text-emerald-600";
+                    addMilestone(id, 1);
+                }
+            }
+
+            triggerToast("Solutions Revealed", "All answer fields have been filled and validated.", true);
+        }
+    </script>
+</body>
+</html>
